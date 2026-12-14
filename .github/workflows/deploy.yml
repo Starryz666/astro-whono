@@ -30,13 +30,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # GitHub Pages 项目站点地址为 https://<owner>.github.io/<repo>/：
-      # SITE_URL 只写域名部分，ASTRO_WHONO_BASE_PATH 负责仓库子路径。
-      # 如果把 /astro-whono 也写进 SITE_URL，robots.txt 会重复拼接该路径。
+      # 自定义域名：站点直接挂在域名根路径，base 必须为 /。
+      # SITE_URL 只写协议 + 域名，不要带结尾斜杠或子路径。
       - name: Build
         env:
-          SITE_URL: https://starryz666.github.io
-          ASTRO_WHONO_BASE_PATH: /astro-whono
+          SITE_URL: https://www.starryz.top
+          ASTRO_WHONO_BASE_PATH: /
         run: npm run build
 
       - name: Configure Pages
