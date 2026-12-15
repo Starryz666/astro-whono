@@ -1,5 +1,5 @@
 {
-  "introLead": "这是一个开源写作主题与示例内容库:包含 随笔/essay、小记/memo、归档/archive 与 絮语/bits，使用与配置请见 README 。",
+  "introLead": "「 但至少还有天空和晚霞。 」",
   "introMore": "更多文章请访问",
   "introMoreLinks": [
     "archive",
@@ -9,5 +9,5 @@
   "showIntroMore": true,
   "heroPresetId": "default",
   "heroImageSrc": null,
-  "heroImageAlt": "Whono theme preview"
+  "heroImageAlt": "欢迎来到星河旅馆 ~"
 }

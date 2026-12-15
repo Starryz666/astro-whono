@@ -12,6 +12,9 @@ import {
 import { getThemeSettings, getSiteFaviconLinks, type SidebarNavId } from '../lib/theme-settings';
 import { getSelectedAstroApiFonts, getTypographyStyleOverride } from '../lib/fonts/registry';
 import { Font } from 'astro:assets';
+import type { ComponentProps } from 'astro/types';
+
+type FontCssVariable = ComponentProps<typeof Font>['cssVariable'];
 
 const {
   title,
@@ -199,7 +202,12 @@ const adminUiPrefsScriptHref = isDevAdminPage
       )
     }
     {devUiPrefsStylesHref ? <link rel="stylesheet" href={devUiPrefsStylesHref} /> : null}
-    {typographyApiFonts.map((font) => <Font cssVariable={`--font-${font.id}`} />)}
+    {typographyApiFonts.map((font) => (
+      <Font
+        cssVariable={`--font-${font.id}` as FontCssVariable}
+        preload={font.id === 'leeeaf-hei-brand'}
+      />
+    ))}
     <slot name="head" />
   </head>
   <body

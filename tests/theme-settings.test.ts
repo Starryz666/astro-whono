@@ -157,7 +157,8 @@ describe('theme-settings revision semantics', () => {
   it('changes revision when typography settings change', () => {
     const resolved = getThemeSettings();
     const mutated = structuredClone(resolved);
-    mutated.settings.ui.typography.readable = 'lxgw-wenkai-lite';
+    mutated.settings.ui.typography.readable =
+      resolved.settings.ui.typography.readable === 'noto-serif-sc' ? 'lxgw-wenkai-lite' : 'noto-serif-sc';
 
     expect(getThemeSettingsRevision(mutated)).not.toBe(getThemeSettingsRevision(resolved));
   });
@@ -350,16 +351,28 @@ describe('theme-settings revision semantics', () => {
     expect(getThemeSettingsRevision(mutated)).not.toBe(getThemeSettingsRevision(resolved));
   });
 
-  it('resolves favicon slots to null defaults and emits the default three-link set', () => {
+  it('resolves the configured favicon slots and emits the matching link set', () => {
     const resolved = getThemeSettings();
 
-    expect(resolved.settings.site.favicon).toEqual({ svg: null, png: null, appleTouchIcon: null });
-    // demo site.json 显式写了三个 null 槽位，来源应标记为 new（显式配置的默认态）。
+    expect(resolved.settings.site.favicon).toEqual({
+      svg: null,
+      png: '/images/site/favicon-256x256-3a9d1e9d.png',
+      appleTouchIcon: '/images/site/apple-touch-icon-256x256-3a9d1e9d.png'
+    });
+    // site.json 显式配置了 PNG 与 Apple 触摸图标，来源应标记为 new。
     expect(resolved.sources.site.faviconPng).toBe('new');
     expect(getSiteFaviconLinks(resolved.settings.site.favicon)).toEqual([
-      { rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: 'favicon.svg' },
-      { rel: 'icon', type: 'image/png', sizes: '32x32', href: 'favicon-32x32.png' },
-      { rel: 'apple-touch-icon', sizes: '180x180', href: 'apple-touch-icon.png' }
+      {
+        rel: 'icon',
+        type: 'image/png',
+        sizes: '256x256',
+        href: '/images/site/favicon-256x256-3a9d1e9d.png'
+      },
+      {
+        rel: 'apple-touch-icon',
+        sizes: '256x256',
+        href: '/images/site/apple-touch-icon-256x256-3a9d1e9d.png'
+      }
     ]);
   });
 

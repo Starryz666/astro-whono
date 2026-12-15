@@ -1,11 +1,11 @@
 {
-  "title": "Astro Themes by Whono",
-  "description": "一个极简双栏 Astro 主题的展示站",
+  "title": "星河旅馆",
+  "description": "Coding and Thinking.Love and Peace.",
   "defaultLocale": "zh-CN",
   "footer": {
-    "startYear": 2025,
+    "startYear": 2026,
     "showCurrentYear": true,
-    "copyright": "Whono · Theme Demo · by cxro"
+    "copyright": "Whono · Starry · Love and Peace"
   },
   "adminOverview": {
     "publicVisible": true,
@@ -13,17 +13,17 @@
   },
   "favicon": {
     "svg": null,
-    "png": null,
-    "appleTouchIcon": null
+    "png": "/images/site/favicon-256x256-3a9d1e9d.png",
+    "appleTouchIcon": "/images/site/apple-touch-icon-256x256-3a9d1e9d.png"
   },
   "socialLinks": {
-    "github": "https://github.com/cxro/astro-whono",
-    "x": "https://twitter.com/yourname",
-    "email": "Astro@Whono.me",
+    "github": "https://github.com/Starryz666",
+    "x": null,
+    "email": "Starryz666@126.com",
     "presetOrder": {
       "github": 1,
-      "x": 2,
-      "email": 3
+      "x": 3,
+      "email": 2
     },
     "custom": []
   }

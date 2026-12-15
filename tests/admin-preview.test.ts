@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { readFile } from 'node:fs/promises';
 // Load the rendering dependencies during collection, outside the first test's timeout.
 import { POST } from '../src/pages/api/admin/preview';
 
@@ -200,16 +199,29 @@ describe('admin preview api', () => {
     expect(result.html).toContain(`<h2 data-admin-outline-key="${second!.key}">Same</h2>`);
   });
 
-  it('renders representative existing content structures', async () => {
+  it('renders representative markdown structures', async () => {
     const { renderAdminMarkdownPreview } = await import('../src/lib/admin-console/preview');
-    const { splitMarkdownFrontmatter } = await import('../src/lib/admin-console/frontmatter');
-
-    const markdownGuide = splitMarkdownFrontmatter(
-      await readFile('src/content/essay/markdown-guide.md', 'utf8')
-    ).bodyText;
-    const memo = splitMarkdownFrontmatter(
-      await readFile('src/content/memo/index.md', 'utf8')
-    ).bodyText;
+    const markdownGuide = [
+      ':::note[标题]',
+      '这是正文。',
+      ':::',
+      '',
+      '```ts',
+      "const hello = 'world';",
+      '```',
+      '',
+      '<figure class="figure">',
+      '  <img src="/images/archive/demo-archive-01.webp" alt="示例图片" />',
+      '  <figcaption class="figure-caption">图注示例</figcaption>',
+      '</figure>'
+    ].join('\n');
+    const memo = [
+      '时间流经我们，如同风穿过回廊。',
+      '',
+      '<figure class="figure">',
+      '  <img src="/images/archive/demo-archive-02.webp" alt="生活小记" />',
+      '</figure>'
+    ].join('\n');
 
     const markdownGuideResult = await renderAdminMarkdownPreview({
       collection: 'essay',
@@ -252,6 +264,7 @@ describe('admin preview api', () => {
 
   it('renders about markdown-first preview with friend and FAQ directives', async () => {
     const { getThemeSettings } = await import('../src/lib/theme-settings');
+    const { settings } = getThemeSettings();
 
     const response = await POST({
       request: createJsonRequest('http://127.0.0.1:4321/api/admin/preview', {
@@ -308,8 +321,8 @@ describe('admin preview api', () => {
     expect(payload.result.html).not.toContain('about-site-info__eyebrow');
     expect(payload.result.html).not.toContain('src="/author/avatar.webp"');
     expect(payload.result.html).toContain('class="contact-list"');
-    expect(payload.result.html).toContain('href="https://github.com/cxro/astro-whono"');
-    expect(payload.result.html).toContain(`href="mailto:${getThemeSettings().settings.site.socialLinks.email}"`);
+    expect(payload.result.html).toContain(`href="${settings.site.socialLinks.github}"`);
+    expect(payload.result.html).toContain(`href="mailto:${settings.site.socialLinks.email}"`);
     expect(payload.result.html).not.toContain('data-about-contact-links');
     expect(payload.result.html).not.toContain('javascript:alert');
     expect(payload.result.html).not.toContain('http://bad.example');

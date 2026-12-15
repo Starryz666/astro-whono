@@ -36,6 +36,7 @@
     "font:charset": "node ./scripts/font-charset.mjs",
     "font:subset": "node ./scripts/font-subset.mjs",
     "font:build": "npm run font:charset && npm run font:subset",
+    "font:leeeaf-brand": "node ./scripts/font-subset-leeeaf-brand.mjs",
     "new:bit": "node ./scripts/new-bit.mjs"
   },
   "dependencies": {

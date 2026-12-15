@@ -1,29 +1,48 @@
 ---
 ---
 
-你好，欢迎来到这里
+你好，欢迎来到这里。
 
-这是 Whono 主题的 about 页面示例
+好久不见。
 
-示例内容覆盖站点介绍、友链列表、常见问题与联系说明，可按实际站点替换。
+我是Starry，你也可以叫我玉米。
 
-## 朋友们
+这个人有好多想写下来的东西，但这里地方太小，写不下。
+
+## 朋友们 & Links
+
+:::friend{name="Xuu Space" url="https://www.patrickxuu.top/" avatar="https://www.patrickxuu.top/author/avatar.png"}
+Notes on code, ideas, and life by Patrick Xu.
+:::
+
+:::friend{name="YoSheep's 学习笔记" url="https://yosheep.com/" avatar="https://yosheep.com/img/yeah_circle.jpg"}
+汪汪队立大功 ~
+:::
+
+:::friend{name="宇宙尽头的餐馆" url="https://www.flyalready.com/" avatar="https://www.flyalready.com/images/avatar.png"}
+自你离开，我辗转难眠
+:::
+
+:::friend{name="上海彩虹室内合唱团" url="https://www.rainbowsingers.cn/" avatar="https://www.rainbowsingers.cn/favicon.ico"}
+音乐是治愈生活的一剂良药
+:::
+
+## 站点相关
 
 :::friend{name="Astro" url="https://astro.build/" avatar="https://cdn.nodeimage.com/i/LAW2Al4JZrPhfTs7ObHbisPLGwWuR6x5.webp"}
 用于构建高性能内容网站的前端框架
 :::
 
-:::friend{name="Whono" url="https://github.com/cxro/astro-whono" avatar="author/avatar.webp"}
+:::friend{name="Whono" url="https://github.com/cxro/astro-whono" avatar="author/whono_author_avatar.webp"}
 一个极简的双栏 Astro 主题
 :::
-
 
 ## 常见问题
 
 :::faq{question="如何交换友链？"}
-可以通过 GitHub Issue 联系我或者 [发送邮件](mailto:你的邮箱@example.com?subject=交换友链申请&body=站点名称：%0A链接：%0A简介：%0A头像：)，请附上站点名称、链接、简介和头像。
+可以通过 GitHub Issue 联系我或者 [发送邮件](mailto:Starryz666@126.com?subject=交换友链申请&body=站点名称：%0A链接：%0A简介：%0A头像：)，请附上站点名称、链接、简介和头像。
 
-::site-info{name="Whono" url="https://astro.whono.me/" description="一个极简的双栏 Astro 主题" avatar="https://astro.whono.me/author/avatar.webp"}
+::site-info{name="星河旅馆" url="https://www.starryz.top/" description="Coding and Thinking.Love and Peace." avatar="https://www.starryz.top/author/avatar.webp"}
 :::
 
 :::faq{question="可以转载这里的内容吗？"}
@@ -32,6 +51,6 @@
 
 ## 联系
 
-如果你有问题、建议，或想订阅更新，欢迎联系。
+如果你有问题、建议，欢迎联系。
 
 ::contact-links

@@ -229,6 +229,43 @@ export const THEME_FONT_REGISTRY = [
     weights: [400],
     license: 'OFL-1.1',
     sizeHint: '构建时下载自托管（latin，CJK 回退系统等宽）'
+  },
+  {
+    id: 'leeeaf-hei',
+    label: '狸叶黑体（LeeeafHei）',
+    cardLabel: '狸叶黑体',
+    badge: '本地自托管',
+    roles: ['readable', 'copy', 'brand'],
+    acquisition: 'astro-fonts-api',
+    provider: 'local',
+    familyName: 'LeeeafHei',
+    weights: [400],
+    fallbacks: ['"Noto Sans SC"', '"PingFang SC"', '"Microsoft YaHei"', '"Heiti SC"', 'sans-serif'],
+    license: null,
+    sizeHint: '本地 WOFF2，自托管',
+    // 源 TTF 保留在 src/assets/fonts/ 供以后重新生成；运行时只加载这里的 WOFF2。
+    localVariants: [
+      { src: './src/assets/fonts/LeeeafHei-Regular.woff2', weight: 400, style: 'normal' }
+    ]
+  },
+  {
+    id: 'leeeaf-hei-brand',
+    label: '狸叶黑体品牌子集（LeeeafHei Brand）',
+    cardLabel: '狸叶黑体（品牌子集）',
+    badge: '品牌专用子集',
+    roles: ['brand'],
+    acquisition: 'astro-fonts-api',
+    provider: 'local',
+    familyName: 'LeeeafHei Brand',
+    weights: [400],
+    fallbacks: ['"Noto Sans SC"', '"PingFang SC"', '"Microsoft YaHei"', '"Heiti SC"', 'sans-serif'],
+    license: null,
+    sizeHint: '本地 WOFF2 子集（仅品牌用字）',
+    // 仅保留站名、侧栏引文、ASCII/数字/标点和海报站名用字；
+    // 修改品牌文案后运行 npm run font:leeeaf-brand 重新生成。
+    localVariants: [
+      { src: './src/assets/fonts/LeeeafHei-BrandSubset.woff2', weight: 400, style: 'normal' }
+    ]
   }
 ] as const satisfies readonly ThemeFontRegistryEntry[];
 
