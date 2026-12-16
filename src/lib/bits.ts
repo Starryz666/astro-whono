@@ -1,6 +1,6 @@
 import type { CollectionEntry } from 'astro:content';
 import { getPublished, getPageSlice, getTotalPages, type GetPublishedOptions } from './content';
-import { createWithBase, formatDateTime } from '../utils/format';
+import { createWithBase, formatDateTime, getSiteYear } from '../utils/format';
 import { deriveBitsCardText } from './bits-card-view-model';
 import {
   buildPublishedBitsHrefMap,
@@ -90,7 +90,7 @@ const buildBitsYearOptions = (bits: readonly BitsEntry[]): BitsYearOption[] => {
   const yearCountMap = new Map<number, number>();
 
   for (const bit of bits) {
-    const year = bit.data.date.getFullYear();
+    const year = getSiteYear(bit.data.date);
     yearCountMap.set(year, (yearCountMap.get(year) ?? 0) + 1);
   }
 
@@ -171,7 +171,7 @@ const buildBitsIndex = async (pageSize: number) => {
       excerpt: derivedText.excerpt,
       date: bit.data.date ? bit.data.date.toISOString() : null,
       dateLabel: bit.data.date ? formatDateTime(bit.data.date) : null,
-      year: bit.data.date ? bit.data.date.getFullYear() : null,
+      year: bit.data.date ? getSiteYear(bit.data.date) : null,
       page,
       href: withBase(hrefPath),
       thumbnail: firstImage

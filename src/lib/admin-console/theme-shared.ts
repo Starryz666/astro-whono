@@ -18,6 +18,7 @@ import {
   getThemeFontOptionsForRole,
   isThemeFontIdForRole
 } from '../fonts/registry';
+import { getSiteYear } from '../../utils/format';
 import {
   getBitsAvatarLocalFilePath as getAdminBitsAvatarLocalFilePath,
   getHeroImageLocalFilePath as getAdminHeroImageLocalFilePath,
@@ -186,7 +187,7 @@ export const ADMIN_OVERVIEW_HIDDEN_MESSAGE_MAX_LENGTH = 120;
 export const ADMIN_LOCALE_RE = /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/;
 export const ADMIN_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export const getAdminFooterStartYearMax = (): number => new Date().getFullYear();
+export const getAdminFooterStartYearMax = (): number => getSiteYear(new Date());
 
 export const isAdminNavId = (value: string): value is SidebarNavId =>
   (ADMIN_NAV_IDS as readonly string[]).includes(value);

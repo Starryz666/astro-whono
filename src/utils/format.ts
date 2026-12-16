@@ -1,9 +1,44 @@
+export const SITE_TIME_ZONE = 'Asia/Shanghai';
+
+type SiteDateTimeParts = {
+  year: string;
+  month: string;
+  day: string;
+  hour: string;
+  minute: string;
+};
+
+const siteDateTimeFormatter = new Intl.DateTimeFormat('en-US', {
+  timeZone: SITE_TIME_ZONE,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23'
+});
+
+const getSiteDateTimeParts = (d: Date): SiteDateTimeParts => {
+  const parts = siteDateTimeFormatter.formatToParts(d);
+  const find = (type: Intl.DateTimeFormatPartTypes): string =>
+    parts.find((part) => part.type === type)?.value ?? '';
+
+  return {
+    year: find('year'),
+    month: find('month'),
+    day: find('day'),
+    hour: find('hour'),
+    minute: find('minute')
+  };
+};
+
+export function getSiteYear(d: Date): number {
+  return Number(getSiteDateTimeParts(d).year);
+}
+
 export function formatISODate(d: Date): string {
-  // yyyy-mm-dd
-  const yyyy = d.getFullYear();
-  const mm = String(d.getMonth() + 1).padStart(2, '0');
-  const dd = String(d.getDate()).padStart(2, '0');
-  return `${yyyy}-${mm}-${dd}`;
+  const { year, month, day } = getSiteDateTimeParts(d);
+  return `${year}-${month}-${day}`;
 }
 
 export function formatISODateUtc(d: Date): string {
@@ -14,9 +49,8 @@ export function formatISODateUtc(d: Date): string {
 }
 
 export function formatMonthDay(d: Date): string {
-  const mm = String(d.getMonth() + 1).padStart(2, '0');
-  const dd = String(d.getDate()).padStart(2, '0');
-  return `${mm}/${dd}`;
+  const { month, day } = getSiteDateTimeParts(d);
+  return `${month}/${day}`;
 }
 
 export function formatMonthDayUtc(d: Date): string {
@@ -278,7 +312,7 @@ export function createDebouncedAsyncRunner(
 export function groupByYear<T>(items: T[], getDate: (item: T) => Date) {
   const map = new Map<number, T[]>();
   for (const it of items) {
-    const y = getDate(it).getFullYear();
+    const y = getSiteYear(getDate(it));
     const arr = map.get(y) ?? [];
     arr.push(it);
     map.set(y, arr);
@@ -311,10 +345,8 @@ export function groupByUtcYear<T>(items: T[], getDate: (item: T) => Date) {
 }
 
 export function formatDateTime(d: Date): string {
-  const yyyyMmDd = formatISODate(d);
-  const hh = String(d.getHours()).padStart(2, '0');
-  const mm = String(d.getMinutes()).padStart(2, '0');
-  return `${yyyyMmDd} ${hh}:${mm}`;
+  const { year, month, day, hour, minute } = getSiteDateTimeParts(d);
+  return `${year}-${month}-${day} ${hour}:${minute}`;
 }
 
 export function joinPageSubtitleText(...parts: Array<string | null | undefined>): string | null {

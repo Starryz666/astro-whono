@@ -7,6 +7,7 @@ import {
   getHeroImageLocalFilePath,
   getSiteFaviconLocalFilePath,
   getSiteFaviconSizesFromPath,
+  getSiteYear,
   normalizeBitsAvatarPath,
   normalizeHeroImageSrc,
   normalizeSiteFaviconPath,
@@ -669,7 +670,7 @@ const asInteger = (value: unknown): number | undefined => {
 const asFooterStartYear = (value: unknown): number | undefined => {
   const next = asInteger(value);
   if (next === undefined) return undefined;
-  const currentYear = new Date().getFullYear();
+  const currentYear = getSiteYear(new Date());
   return next >= 1900 && next <= currentYear ? next : undefined;
 };
 

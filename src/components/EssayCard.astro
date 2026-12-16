@@ -1,5 +1,5 @@
 ---
-import { formatISODateUtc } from '../utils/format';
+import { formatISODate } from '../utils/format';
 import type { ArticleMetaSettings } from '../lib/theme-settings';
 
 const {
@@ -46,7 +46,7 @@ const displayDateLabel = updatedAt ? '更新于：' : (articleMetaSettings.dateL
     <div class="meta-line meta-line--items">
       {articleMetaSettings.showDate ? (
         <span class="meta-line__item">
-          <time datetime={displayDate.toISOString()}>{`${displayDateLabel}${formatISODateUtc(displayDate)}`}</time>
+<time datetime={displayDate.toISOString()}>{`${displayDateLabel}${formatISODate(displayDate)}`}</time>
         </span>
       ) : null}
       {articleMetaSettings.showTags && visibleTags.length ? (

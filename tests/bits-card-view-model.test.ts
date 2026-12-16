@@ -20,7 +20,7 @@ describe('bits card view model', () => {
       slug: 'demo',
       bodyText: 'Hello',
       tags: ['loc:Shanghai', 'daily'],
-      date: new Date(2026, 4, 27, 8, 30),
+      date: new Date('2026-05-27T08:30:00+08:00'),
       images: [
         { src: 'bits/a.webp', width: '800', height: 600, alt: 'A' },
         { src: 'https://example.com/b.webp', width: 'bad', height: '0' },
