@@ -7,7 +7,15 @@
 
 我是Starry，你也可以叫我玉米。
 
-这个人有好多想写下来的东西，但这里地方太小，写不下。
+这个人还有好多想写下来的东西，但这里地方太小，写不下。
+
+### 关于主包
+
+（这个人正在绞尽脑汁的写一些东西出来……）
+
+### 关于本站点
+
+（这个人正在绞尽脑汁的写一些东西出来……）
 
 ## 朋友们 & Links
 
@@ -28,6 +36,8 @@ Notes on code, ideas, and life by Patrick Xu.
 :::
 
 ## 站点相关
+
+本博客站点基于 Astro 框架，使用 Whono 主题搭建（强推😏）
 
 :::friend{name="Astro" url="https://astro.build/" avatar="https://cdn.nodeimage.com/i/LAW2Al4JZrPhfTs7ObHbisPLGwWuR6x5.webp"}
 用于构建高性能内容网站的前端框架
