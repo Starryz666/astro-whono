@@ -11,16 +11,18 @@
 
 ### 关于主包
 
-（这个人正在绞尽脑汁的写一些东西出来……）
+主包本人呢，大概是个向往自由的 INFP 吧，随心所欲、无拘无束是我的底色。作为一个风象的 INFP，主包自认涉猎颇广，无论摄影、电影、音乐、播客、游戏、阅读、合唱团、Coding and so on，所以大概不论你有多么小众的爱好，也总是有机会和我有一些共同语言吧。若能有这样一点共同话题，又何尝不是这纷繁世间里的一丝欣喜呢。
 
 ### 关于本站点
 
-（这个人正在绞尽脑汁的写一些东西出来……）
+在上一个博客站点因为疲于 Hexo 的折腾从而导致搁浅之后，主包也是在 Patrick 老师的力荐之下，转投了更为简洁的 Astro-whono，也是在某不知名的蓝色大肥鱼的帮助之下，才完成了这个站点的搭建、完善……
+
+不得不感叹 AI-Agent 的发展，从昔日让人啼笑皆非的人工智障，到如今竟能接过越来越多的任务……短短两年，不过弹指，竟已成长为这般规模……
 
 ## 朋友们 & Links
 
-:::friend{name="Xuu Space" url="https://www.patrickxuu.top/" avatar="https://www.patrickxuu.top/author/avatar.png"}
-Notes on code, ideas, and life by Patrick Xu.
+:::friend{name="Xuu Space by Patrick" url="https://www.patrickxuu.top/" avatar="https://www.patrickxuu.top/author/avatar.png"}
+Notes on code, ideas, and life.
 :::
 
 :::friend{name="YoSheep's 学习笔记" url="https://yosheep.com/" avatar="https://yosheep.com/img/yeah_circle.jpg"}
